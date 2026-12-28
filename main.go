@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"context"
 	"encoding/json"
 	"io"
 	"log"
@@ -12,9 +11,6 @@ import (
 	"path"
 	"slices"
 
-	"github.com/hashicorp/go-version"
-	"github.com/hashicorp/hc-install/product"
-	"github.com/hashicorp/hc-install/releases"
 	"github.com/hashicorp/terraform-exec/tfexec"
 )
 
@@ -31,26 +27,19 @@ var workingDir string
 
 const TERRAFORM_LOG_FILE = "/tmp/terraform.log"
 
+// Installed by build.sh, so starting the container does not depend on HashiCorp being reachable
+const TERRAFORM_EXECUTABLE = "/go/bin/terraform"
+
 func setupTerraform() *tfexec.Terraform {
 	var err error
 	workingDir, err = os.MkdirTemp("/tmp", "terraapiwork")
 	if err != nil {
 		log.Fatalf("error creating workdir: %s", err)
 	}
-	installer := &releases.LatestVersion{
-		Product:                  product.Terraform,
-		Constraints:              version.MustConstraints(version.NewConstraint(">= 1.11.3")),
-		SkipChecksumVerification: true,
-	}
-
-	execPath, err := installer.Install(context.Background())
-	if err != nil {
-		log.Fatalf("error installing Terraform: %s", err)
-	}
-	log.Printf("Terraform runs in %s", execPath)
+	log.Printf("Terraform runs in %s", TERRAFORM_EXECUTABLE)
 	log.Printf("Working dir is %s", workingDir)
 
-	ret, err := tfexec.NewTerraform(workingDir, execPath)
+	ret, err := tfexec.NewTerraform(workingDir, TERRAFORM_EXECUTABLE)
 	if err != nil {
 		log.Fatalf("error running NewTerraform: %s", err)
 	}

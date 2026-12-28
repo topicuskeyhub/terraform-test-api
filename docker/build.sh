@@ -2,7 +2,8 @@
 
 set -xe
 
-TF_VERSION="1.14.8"
+# The newest version, so the tests keep running against current Terraform
+TF_VERSION=$(wget -qO- https://checkpoint-api.hashicorp.com/v1/check/terraform | grep -oP '"current_version":"\K[^"]+')
 
 apt update
 apt -y install unzip libicu76
