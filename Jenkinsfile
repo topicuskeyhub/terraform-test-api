@@ -55,7 +55,8 @@ node() {
 			}
 			dockerfile.publish {
 				image = img
-				tags = [ "latest" ]
+				// Without tags, latest is only pushed from main
+				baseTag = false
 			}
 		}
 	}
