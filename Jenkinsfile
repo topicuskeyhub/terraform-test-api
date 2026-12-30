@@ -52,11 +52,18 @@ node() {
 			def img = dockerfile.build {
 				root = 'docker'
 				name = 'keyhub/terraform-tester'
+				// Otherwise Docker may reuse the layer with an older Terraform
+				args = '--no-cache'
 			}
 			dockerfile.publish {
 				image = img
-				tags = [ "latest" ]
+				// Without tags, latest is only pushed from main
+				baseTag = false
 			}
 		}
+	}
+
+	notify {
+		slackChannel = '#ci-keyhub'
 	}
 }

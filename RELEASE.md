@@ -11,8 +11,6 @@ go get -u
 go mod tidy
 ```
 
-Update the Terraform version used in `docker/build.sh`.
-
 ### 1.2 Commit the results
 
 ```Shell
